@@ -3,7 +3,25 @@
 **Duration file**: Every phone is assigned a fixed number of frames, including any space or special characters in the text. <br>
 <br>
 
-After completing Stage 4, execute the following commands:
+In text_HS, make sure the text start with “$” and end with “.” Remove all spaces between words. 
+
+Example: _train_hindimale_00025 $usE,jaqgalIjAnwaroqsEडarlagtAथA._
+
+Use the script after getting phone text:
+
+```bash
+mv text_HS_without_space temp
+cat temp | cut -d “ “ -f1 >col1
+cat temp | cut -d “ “ -f2- >col2
+sed -i ‘s/^,/\$/g’ col2
+sed -i ‘s/,$/\./g’ col2
+sed -i ‘s/ //g’ col2
+paste -d’ ‘ col1 col2 >text_HS_without_space
+rm col1 col2 temp
+```
+
+
+After completing Stage 4, execute the following commands to assign duration info for train, dev and eval set:
 
 ```bash
 # Create a folder for duration information
